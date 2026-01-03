@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Onibawanshi</title>
+    <link
+      rel="icon"
+      href="https://img.icons8.com/ios/96/000000/cat--v1.png"
+      type="image/x-icon"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial Black", "Impact", sans-serif;
+        color: white;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background: #000;
+      }
+
+      .background-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+      }
+
+      .user-background {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(2px);
+      }
+
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.2);
+        z-index: -1;
+      }
+
+      .container {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .nickname-wrapper {
+        position: relative;
+        margin-bottom: 40px;
+        display: inline-block;
+      }
+
+      .nickname {
+        font-size: 7rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 10px;
+        color: white;
+        position: relative;
+        opacity: 0;
+        transform: translateY(20px);
+        padding: 20px;
+        font-family: "Arial Black", "Impact", sans-serif;
+        z-index: 2;
+      }
+
+      .nickname-outline {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        font-size: 7rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 10px;
+        color: transparent;
+        padding: 20px;
+        font-family: "Arial Black", "Impact", sans-serif;
+        z-index: 1;
+        -webkit-text-stroke: 8px black;
+        text-stroke: 8px black;
+      }
+
+      .separator {
+        width: 0;
+        height: 2px;
+        background: black;
+        margin: 30px 0;
+        transition: width 1.5s ease;
+      }
+
+      .greeting {
+        font-size: 1.8rem;
+        color: white;
+        margin-bottom: 30px;
+        font-weight: 300;
+        font-family: "Arial", sans-serif;
+        letter-spacing: 2px;
+        text-shadow: 2px 0 0 black, -2px 0 0 black, 0 2px 0 black,
+          0 -2px 0 black;
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      .contacts {
+        display: flex;
+        gap: 30px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .contact-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 30px;
+        background: rgba(0, 0, 0, 0.85);
+        border: 3px solid black;
+        border-radius: 8px;
+        color: white;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        min-width: 200px;
+        opacity: 0;
+        transform: translateY(15px);
+        backdrop-filter: blur(3px);
+      }
+
+      .contact-btn:hover {
+        background: rgba(0, 0, 0, 0.95);
+        transform: translateY(-5px);
+        border-color: #222;
+      }
+
+      .contact-icon {
+        font-size: 1.8rem;
+        color: white;
+      }
+
+      .contact-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .contact-platform {
+        font-size: 0.9rem;
+        color: #ccc;
+        font-weight: 300;
+        letter-spacing: 2px;
+      }
+
+      .contact-username {
+        font-size: 1.3rem;
+        color: white;
+        font-weight: 600;
+      }
+
+      .footer {
+        position: absolute;
+        bottom: 20px;
+        width: 100%;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        font-weight: 600;
+        text-shadow: 1px 0 0 black, -1px 0 0 black, 0 1px 0 black,
+          0 -1px 0 black;
+      }
+
+      @media (max-width: 1024px) {
+        .nickname,
+        .nickname-outline {
+          font-size: 5rem;
+          letter-spacing: 8px;
+        }
+
+        .nickname-outline {
+          -webkit-text-stroke: 6px black;
+          text-stroke: 6px black;
+        }
+
+        .greeting {
+          font-size: 1.5rem;
+          margin-bottom: 25px;
+        }
+
+        .contact-btn {
+          padding: 14px 25px;
+          min-width: 180px;
+        }
+
+        .user-background {
+          filter: blur(1.5px);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nickname,
+        .nickname-outline {
+          font-size: 3.5rem;
+          letter-spacing: 6px;
+          padding: 15px;
+        }
+
+        .nickname-wrapper {
+          margin-bottom: 30px;
+        }
+
+        .nickname-outline {
+          -webkit-text-stroke: 4px black;
+          text-stroke: 4px black;
+        }
+
+        .greeting {
+          font-size: 1.3rem;
+          margin-bottom: 20px;
+          letter-spacing: 1.5px;
+        }
+
+        .contacts {
+          gap: 20px;
+          flex-direction: column;
+        }
+
+        .contact-btn {
+          min-width: 250px;
+          border-width: 2px;
+        }
+
+        .separator {
+          margin: 20px 0;
+        }
+
+        .user-background {
+          filter: blur(1px);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .nickname,
+        .nickname-outline {
+          font-size: 2.5rem;
+          letter-spacing: 4px;
+          padding: 10px;
+        }
+
+        .nickname-outline {
+          -webkit-text-stroke: 3px black;
+          text-stroke: 3px black;
+        }
+
+        .greeting {
+          font-size: 1.1rem;
+          margin-bottom: 15px;
+          letter-spacing: 1px;
+        }
+
+        .contact-btn {
+          min-width: 220px;
+          padding: 12px 22px;
+          border-width: 1.5px;
+        }
+
+        .contact-icon {
+          font-size: 1.6rem;
+        }
+
+        .contact-username {
+          font-size: 1.1rem;
+        }
+
+        .footer {
+          font-size: 0.8rem;
+          letter-spacing: 3px;
+        }
+
+        .user-background {
+          filter: blur(0.5px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background-container">
+      <img
+        src="cveti.gif"
+        alt="Фон"
+        class="user-background"
+        id="userBackground"
+      />
+      <div class="overlay"></div>
+    </div>
+
+    <div class="container">
+      <div class="nickname-wrapper">
+        <div class="nickname-outline">ONIBAWANSHI</div>
+        <h1 class="nickname" id="nickname">ONIBAWANSHI</h1>
+      </div>
+
+      <div class="separator" id="separator"></div>
+
+      <div class="greeting" id="greeting">nice to meet you here</div>
+
+      <div class="contacts" id="contacts">
+        <a
+          href="https://steamcommunity.com/id/onibawanshi"
+          target="_blank"
+          class="contact-btn"
+        >
+          <i class="fab fa-steam contact-icon"></i>
+          <div class="contact-text">
+            <span class="contact-platform">STEAM</span>
+            <span class="contact-username">:))</span>
+          </div>
+        </a>
+
+        <a href="https://t.me/onibawanshi" target="_blank" class="contact-btn">
+          <i class="fab fa-telegram contact-icon"></i>
+          <div class="contact-text">
+            <span class="contact-platform">TELEGRAM</span>
+            <span class="contact-username">@onibawanshi</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="footer">
+        <p></p>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const nickname = document.getElementById("nickname");
+        setTimeout(() => {
+          nickname.style.transition = "opacity 1s ease, transform 1s ease";
+          nickname.style.opacity = "1";
+          nickname.style.transform = "translateY(0)";
+        }, 300);
+
+        const separator = document.getElementById("separator");
+        setTimeout(() => {
+          separator.style.width = "200px";
+        }, 800);
+
+        const greeting = document.getElementById("greeting");
+        setTimeout(() => {
+          greeting.style.transition = "opacity 0.7s ease, transform 0.7s ease";
+          greeting.style.opacity = "1";
+          greeting.style.transform = "translateY(0)";
+        }, 1200);
+
+        const contactButtons = document.querySelectorAll(".contact-btn");
+        contactButtons.forEach((btn, index) => {
+          setTimeout(() => {
+            btn.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+            btn.style.opacity = "1";
+            btn.style.transform = "translateY(0)";
+          }, 1500 + index * 200);
+        });
+
+        const savedBg = localStorage.getItem("onibawanshi_bg");
+        const bgImage = document.getElementById("userBackground");
+
+        if (savedBg) {
+          bgImage.src = savedBg;
+          bgImage.style.filter = "blur(2px)";
+        }
+
+        window.changeBackground = function (imageUrl) {
+          bgImage.src = imageUrl;
+          bgImage.style.filter = "blur(2px)";
+          localStorage.setItem("onibawanshi_bg", imageUrl);
+          console.log("Фон изменен на:", imageUrl);
+        };
+      });
+    </script>
+  </body>
+</html>
